@@ -1,0 +1,17 @@
+# Ignore compiled Java class files
+*.class
+
+# Ignore log files
+*.log
+
+# Ignore the target directory (where Maven/Gradle builds output files)
+target/
+
+# Ignore IDE-specific files (e.g., IntelliJ or VS Code)
+.idea/
+.vscode/
+*.iml
+
+# Ignore operating system-specific files
+.DS_Store      # macOS
+Thumbs.db      # Windows
