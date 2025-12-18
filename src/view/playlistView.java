@@ -1,10 +1,7 @@
 package view;
 
-import model.song;
-import model.playlist;
 import java.util.Scanner;
 
-@SuppressWarnings("unused")
 public class playlistView {
     private Scanner scanner;
 
@@ -21,13 +18,15 @@ public class playlistView {
         System.out.println("5. Delete Playlist");
         System.out.println("6. Exit");
         System.out.print("Choose an option: ");
-        return scanner.nextInt();
+
+        int choice = scanner.nextInt();
+        scanner.nextLine(); // FIX: Consume leftover newline
+        return choice;
     }
 
     public String getInput(String message) {
         System.out.print(message);
-        scanner.nextLine(); // Clear buffer
-        return scanner.nextLine();
+        return scanner.nextLine().trim(); // Do NOT clear buffer here
     }
 
     public void displayMessage(String message) {
