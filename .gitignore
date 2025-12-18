@@ -15,3 +15,6 @@ target/
 # Ignore operating system-specific files
 .DS_Store      # macOS
 Thumbs.db      # Windows
+
+#db 
+db.properties

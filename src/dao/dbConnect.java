@@ -1,26 +1,25 @@
 package dao;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.Properties;
+import java.io.FileInputStream;
 
 public class dbConnect {
-    private static final String URL = "jdbc:mysql://localhost:3306/playlist_db";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Archana@2005";
 
     public static Connection getConnection() {
         try {
-            // IMPORTANT: Load MySQL Driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Properties props = new Properties();
+            FileInputStream fis = new FileInputStream("db.properties");
+            props.load(fis);
 
-            return DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (ClassNotFoundException e) {
-            System.out.println("MySQL Driver not found!");
-            e.printStackTrace();
-            throw new RuntimeException("Driver Error.");
-        } catch (SQLException e) {
-            System.out.println("SQL Connection Error!");
+            String url = props.getProperty("db.url");
+            String user = props.getProperty("db.user");
+            String password = props.getProperty("db.password");
+
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            return DriverManager.getConnection(url, user, password);
+
+        } catch (Exception e) {
             e.printStackTrace();
             throw new RuntimeException("Database Connection Error.");
         }
